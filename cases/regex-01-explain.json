@@ -1,0 +1,6 @@
+{
+  "id": "regex-01-explain",
+  "query": "Explain what this regex does, piece by piece: ^(?=.*\\d)(?=.*[A-Z]).{8,}$",
+  "expect": "agent:regex-explainer",
+  "forbid": []
+}

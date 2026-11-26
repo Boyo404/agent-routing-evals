@@ -1,0 +1,6 @@
+{
+  "id": "sql-02-oblique",
+  "query": "My Postgres report takes 40 seconds and I don't know why. The statement is: SELECT c.name, (SELECT count(*) FROM orders o WHERE o.customer_id = c.id) FROM customers c;",
+  "expect": "agent:sql-query-reviewer",
+  "forbid": []
+}

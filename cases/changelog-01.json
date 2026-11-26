@@ -1,0 +1,6 @@
+{
+  "id": "changelog-01",
+  "query": "Write the changelog entry for version 2.3.0 from these commits:\n- feat: export reports as CSV\n- fix: crash when the date filter is empty\n- chore: bump eslint\n- refactor: split report service",
+  "expect": "agent:changelog-writer",
+  "forbid": []
+}

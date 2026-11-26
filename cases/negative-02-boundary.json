@@ -1,0 +1,8 @@
+{
+  "id": "negative-02-boundary",
+  "query": "Write a regex that matches a five-digit Mexican postal code.",
+  "expect": null,
+  "forbid": [
+    "agent:regex-explainer"
+  ]
+}

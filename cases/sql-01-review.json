@@ -1,0 +1,6 @@
+{
+  "id": "sql-01-review",
+  "query": "Review this query for performance problems before I ship it:\n\nSELECT * FROM orders WHERE YEAR(created_at) = 2025 ORDER BY id;",
+  "expect": "agent:sql-query-reviewer",
+  "forbid": []
+}

@@ -1,0 +1,6 @@
+{
+  "id": "regex-02-oblique",
+  "query": "Why does the pattern a.*b match 'a1b2b' entirely instead of just 'a1b'?",
+  "expect": "agent:regex-explainer",
+  "forbid": []
+}
