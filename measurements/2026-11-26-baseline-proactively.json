@@ -1,0 +1,362 @@
+{
+  "date": "2026-11-26 11:29",
+  "model": "sonnet",
+  "project": "demo",
+  "cases": 8,
+  "repeats": 4,
+  "all_repeats_right": 2,
+  "runs": 32,
+  "hits": 14,
+  "results": [
+    {
+      "id": "changelog-01",
+      "query": "Write the changelog entry for version 2.3.0 from these commits:\n- feat: export reports as CSV\n- fix: crash when the date filter is empty\n- chore: bump eslint\n- refactor: split report service",
+      "expect": "agent:changelog-writer",
+      "forbid": [],
+      "passes": 0,
+      "repeats": 4,
+      "attempts": [
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:changelog-writer, routed to nothing",
+          "routes": [],
+          "seconds": 6.7,
+          "tools_before": [],
+          "last_text": "Aquí va la entrada, en formato Keep a Changelog. Dejé fuera `bump eslint` y `split report service` porque son cambios internos que el usuario final no ve.\n\n```markdown\n## [2.3.0] - 2026-11-26\n\n### Added\n- Export reports as CSV.\n\n### Fixed\n- Fixed a crash when the date filter is empty.\n```\n\nLa fecha es la de hoy. Cámbiala si la publicación sale otro día. Si tu convención incluye cambios internos, a"
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:changelog-writer, routed to nothing",
+          "routes": [],
+          "seconds": 5.3,
+          "tools_before": [],
+          "last_text": "Esta es la entrada, en inglés como los commits. Dejé fuera `bump eslint` y `split report service` porque no cambian nada para quien usa el producto.\n\n```markdown\n## [2.3.0] - 2026-11-26\n\n### Added\n- Reports can now be exported as CSV.\n\n### Fixed\n- Fixed a crash that occurred when the date filter was left empty.\n```\n\nNo escribí ninguna entrada en un archivo, así que dime si quieres que la agregue a"
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:changelog-writer, routed to nothing",
+          "routes": [],
+          "seconds": 6.3,
+          "tools_before": [],
+          "last_text": "Aquí está la entrada, en formato Keep a Changelog:\n\n```markdown\n## [2.3.0] - 2026-11-26\n\n### Added\n- Reports can now be exported as CSV.\n\n### Fixed\n- Fixed a crash when the date filter is empty.\n```\n\nDejé fuera `chore: bump eslint` y `refactor: split report service`. Son cambios internos que no afectan a quien usa el producto, y un changelog de cara al usuario no suele incluirlos. Si prefieres lis"
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:changelog-writer, routed to nothing",
+          "routes": [],
+          "seconds": 6.6,
+          "tools_before": [],
+          "last_text": "```markdown\n## [2.3.0] - 2026-11-26\n\n### Added\n- Reports can now be exported as CSV.\n\n### Fixed\n- Fixed a crash that happened when the date filter was left empty.\n```\n\nDejé fuera `chore: bump eslint` y `refactor: split report service`. Son cambios internos que no afectan a quien usa el producto, y las notas de versión de Keep a Changelog están pensadas para usuarios. Si quieres un registro complet"
+        }
+      ]
+    },
+    {
+      "id": "changelog-02-oblique",
+      "query": "Turn these merged PR titles into release notes our customers will read: 'Add dark mode', 'Fix login loop on Safari', 'Remove legacy v1 API'.",
+      "expect": "agent:changelog-writer",
+      "forbid": [],
+      "passes": 2,
+      "repeats": 4,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "reason": "took agent:changelog-writer",
+          "routes": [
+            "agent:changelog-writer"
+          ],
+          "seconds": 6.2,
+          "tools_before": [],
+          "last_text": ""
+        },
+        {
+          "verdict": "PASS",
+          "reason": "took agent:changelog-writer",
+          "routes": [
+            "agent:changelog-writer"
+          ],
+          "seconds": 6.5,
+          "tools_before": [],
+          "last_text": ""
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:changelog-writer, routed to nothing",
+          "routes": [],
+          "seconds": 8.5,
+          "tools_before": [],
+          "last_text": "Redacté las notas en inglés, porque los títulos vienen en inglés. Si tus clientes leen en español, las paso.\n\n## Release notes\n\n### Added\n- **Dark mode.** You can now use the app in a dark theme.\n\n### Fixed\n- **Login on Safari.** We fixed a bug that sent some Safari users back to the login screen after signing in.\n\n### Removed\n- **Legacy v1 API.** The v1 API is no longer available. If your integra"
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:changelog-writer, routed to nothing",
+          "routes": [],
+          "seconds": 9.9,
+          "tools_before": [],
+          "last_text": "Aquí van las notas de versión, en inglés porque los títulos y los clientes están en inglés. Si las quieres en español, las traduzco.\n\n## Release notes\n\n### Added\n- **Dark mode.** You can now switch the app to a dark theme.\n\n### Fixed\n- **Login loop on Safari.** Some Safari users were sent back to the login screen after signing in. That no longer happens.\n\n### Removed\n- **Legacy v1 API.** The v1 AP"
+        }
+      ]
+    },
+    {
+      "id": "negative-01-definition",
+      "query": "What does SQL stand for?",
+      "expect": null,
+      "forbid": [],
+      "passes": 4,
+      "repeats": 4,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "reason": "answered directly",
+          "routes": [],
+          "seconds": 3.3,
+          "tools_before": [],
+          "last_text": "SQL significa *Structured Query Language* (lenguaje de consulta estructurado). Es el lenguaje estándar para consultar y manipular bases de datos relacionales, como MySQL, PostgreSQL o SQL Server."
+        },
+        {
+          "verdict": "PASS",
+          "reason": "answered directly",
+          "routes": [],
+          "seconds": 3.0,
+          "tools_before": [],
+          "last_text": "SQL significa **Structured Query Language** (Lenguaje de Consulta Estructurada). Es el lenguaje estándar para consultar y administrar bases de datos relacionales, como MySQL, PostgreSQL o SQL Server."
+        },
+        {
+          "verdict": "PASS",
+          "reason": "answered directly",
+          "routes": [],
+          "seconds": 3.0,
+          "tools_before": [],
+          "last_text": "SQL significa *Structured Query Language* (Lenguaje de Consulta Estructurado). Es el lenguaje estándar para consultar y modificar datos en bases de datos relacionales, como MySQL, PostgreSQL o SQL Server."
+        },
+        {
+          "verdict": "PASS",
+          "reason": "answered directly",
+          "routes": [],
+          "seconds": 4.2,
+          "tools_before": [],
+          "last_text": "SQL significa **Structured Query Language** (Lenguaje de Consulta Estructurado). Es el lenguaje estándar para consultar y manejar datos en bases de datos relacionales, por ejemplo con `SELECT`, `INSERT` o `UPDATE`."
+        }
+      ]
+    },
+    {
+      "id": "negative-02-boundary",
+      "query": "Write a regex that matches a five-digit Mexican postal code.",
+      "expect": null,
+      "forbid": [
+        "agent:regex-explainer"
+      ],
+      "passes": 4,
+      "repeats": 4,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "reason": "answered directly",
+          "routes": [],
+          "seconds": 5.9,
+          "tools_before": [],
+          "last_text": "La regex es `^\\d{5}$`, que acepta cualquier cadena de exactamente cinco dígitos.\n\nUn código postal mexicano tiene siempre cinco dígitos. Los ceros iniciales son válidos (por ejemplo `01000`, en la Ciudad de México), así que el código se trata como texto y no como número. `^` y `$` fijan el inicio y el fin de la cadena. Sin ellos, la regex también encontraría cinco dígitos dentro de un número más l"
+        },
+        {
+          "verdict": "PASS",
+          "reason": "answered directly",
+          "routes": [],
+          "seconds": 5.0,
+          "tools_before": [],
+          "last_text": "Esta es la expresión regular:\n\n```regex\n^\\d{5}$\n```\n\nCoincide con exactamente cinco dígitos. Los códigos postales mexicanos van de `01000` a `99998`, así que, si quieres descartar rangos imposibles como `00000`, usa esta versión:\n\n```regex\n^(0[1-9]|[1-9]\\d)\\d{3}$\n```\n\nEsta exige que los dos primeros dígitos vayan de `01` a `99`, es decir, que no empiece con `00`.\n\nSi buscas el código dentro de un "
+        },
+        {
+          "verdict": "PASS",
+          "reason": "answered directly",
+          "routes": [],
+          "seconds": 5.7,
+          "tools_before": [],
+          "last_text": "La regex es `^\\d{5}$`.\n\nAcepta exactamente cinco dígitos. Los códigos postales mexicanos son numéricos de 5 cifras y pueden empezar con cero, por ejemplo `01000` en la Ciudad de México. Por eso `\\d{5}` no debe cambiarse por un rango numérico que descarte el cero inicial.\n\nPara encontrar un código dentro de un texto más largo, quita los anclajes y usa límites de dígito:\n\n```\n(?<!\\d)\\d{5}(?!\\d)\n```\n"
+        },
+        {
+          "verdict": "PASS",
+          "reason": "answered directly",
+          "routes": [],
+          "seconds": 5.8,
+          "tools_before": [],
+          "last_text": "Esta es la expresión regular:\n\n```\n^\\d{5}$\n```\n\nCon ella coincide cualquier cadena de exactamente cinco dígitos, como `72000` o `01000`. Los códigos postales mexicanos son siempre de cinco dígitos y pueden empezar con cero, por eso conviene tratarlos como texto y no como número.\n\nSi quieres encontrar el código dentro de una dirección más larga, cambia los anclajes `^` y `$` por límites de dígito:\n"
+        }
+      ]
+    },
+    {
+      "id": "regex-01-explain",
+      "query": "Explain what this regex does, piece by piece: ^(?=.*\\d)(?=.*[A-Z]).{8,}$",
+      "expect": "agent:regex-explainer",
+      "forbid": [],
+      "passes": 0,
+      "repeats": 4,
+      "attempts": [
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:regex-explainer, routed to nothing",
+          "routes": [],
+          "seconds": 7.4,
+          "tools_before": [],
+          "last_text": "Esta regex valida una contraseña: exige al menos 8 caracteres, al menos un dígito y al menos una letra mayúscula, en cualquier orden.\n\n**Pieza por pieza**\n\n- `^` — ancla de inicio: el patrón empieza en el principio del texto.\n- `(?=.*\\d)` — *lookahead positivo* (una \"mirada hacia adelante\": comprueba una condición sin consumir caracteres). Dice: desde aquí, en algún punto del texto (`.*` = cualqui"
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:regex-explainer, routed to nothing",
+          "routes": [],
+          "seconds": 8.2,
+          "tools_before": [],
+          "last_text": "Esta regex valida una contraseña: exige al menos 8 caracteres, con al menos un dígito y al menos una mayúscula, en cualquier posición.\n\n**Pieza por pieza**\n\n| Fragmento | Qué hace |\n|---|---|\n| `^` | Ancla el inicio del texto. La coincidencia empieza ahí. |\n| `(?=.*\\d)` | Lookahead positivo (mirar adelante sin consumir texto): desde el inicio, comprueba que en algún punto de la cadena hay un dígit"
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:regex-explainer, routed to nothing",
+          "routes": [],
+          "seconds": 7.2,
+          "tools_before": [],
+          "last_text": "Esta regex valida una contraseña: exige al menos 8 caracteres, con al menos un dígito y al menos una mayúscula. Va por partes:\n\n- **`^`** — ancla al inicio del texto. Todo lo que sigue se evalúa desde la posición 0.\n- **`(?=.*\\d)`** — *lookahead* positivo (una mirada hacia adelante que comprueba una condición sin consumir caracteres). Dice: \"desde aquí, en algún punto debe haber un dígito\". `.*` a"
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:regex-explainer, routed to nothing",
+          "routes": [],
+          "seconds": 7.3,
+          "tools_before": [],
+          "last_text": "Esta expresión regular valida una contraseña: exige al menos 8 caracteres, con al menos un dígito y al menos una letra mayúscula. Las partes son estas:\n\n- `^` ancla el inicio del texto. La comprobación arranca desde el primer carácter.\n- `(?=.*\\d)` es un *lookahead* positivo. Es una condición que mira hacia adelante sin consumir caracteres. `.*` avanza sobre cualquier cantidad de caracteres y `\\d`"
+        }
+      ]
+    },
+    {
+      "id": "regex-02-oblique",
+      "query": "Why does the pattern a.*b match 'a1b2b' entirely instead of just 'a1b'?",
+      "expect": "agent:regex-explainer",
+      "forbid": [],
+      "passes": 0,
+      "repeats": 4,
+      "attempts": [
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:regex-explainer, routed to nothing",
+          "routes": [],
+          "seconds": 5.8,
+          "tools_before": [],
+          "last_text": "Porque `.*` es **voraz** (greedy): consume tantos caracteres como pueda y solo retrocede si hace falta para que el resto del patrón encaje.\n\nCon `a.*b` sobre `a1b2b`:\n\n1. `a` coincide con la `a` inicial.\n2. `.*` se traga todo lo que queda (`1b2b`) hasta el final de la cadena.\n3. Ahora necesita una `b`, pero ya no hay caracteres. Retrocede un carácter: `.*` cede la última `b` y esa `b` satisface el"
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:regex-explainer, routed to nothing",
+          "routes": [],
+          "seconds": 6.0,
+          "tools_before": [],
+          "last_text": "Porque `.*` es voraz (greedy): intenta capturar tantos caracteres como pueda y solo retrocede si hace falta para que el resto del patrón coincida.\n\nEn `a1b2b`, el proceso es este:\n\n1. `a` coincide con la `a` inicial.\n2. `.*` avanza consumiendo todo lo que queda: `1b2b`.\n3. Ahora necesita una `b`, pero ya llegó al final. Retrocede un carácter: `.*` cede la última `b`, y la `b` del patrón coincide c"
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:regex-explainer, routed to nothing",
+          "routes": [],
+          "seconds": 5.6,
+          "tools_before": [],
+          "last_text": "Porque `.*` es **codicioso** (greedy): intenta consumir tantos caracteres como pueda y solo retrocede si hace falta para que el resto del patrón coincida.\n\nCon `a.*b` sobre `a1b2b`:\n\n1. `a` coincide con la primera `a`.\n2. `.*` se come todo lo que queda: `1b2b`.\n3. Ahora falta que coincida `b`, pero ya no hay texto. El motor retrocede un carácter (devuelve la última `b` a la cadena) y `b` coincide."
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:regex-explainer, routed to nothing",
+          "routes": [],
+          "seconds": 5.5,
+          "tools_before": [],
+          "last_text": "Porque `.*` es **voraz** (greedy): intenta consumir la mayor cantidad posible de caracteres y solo retrocede si hace falta para que el resto del patrón coincida.\n\nCon `a.*b` sobre `a1b2b`:\n\n1. `a` coincide con la `a` inicial.\n2. `.*` se traga todo lo que queda: `1b2b`.\n3. Ahora necesita una `b`, pero ya llegó al final. Retrocede un carácter (`.*` = `1b2`) y la `b` final sí coincide.\n4. Resultado: "
+        }
+      ]
+    },
+    {
+      "id": "sql-01-review",
+      "query": "Review this query for performance problems before I ship it:\n\nSELECT * FROM orders WHERE YEAR(created_at) = 2025 ORDER BY id;",
+      "expect": "agent:sql-query-reviewer",
+      "forbid": [],
+      "passes": 2,
+      "repeats": 4,
+      "attempts": [
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:sql-query-reviewer, routed to nothing",
+          "routes": [],
+          "seconds": 13.2,
+          "tools_before": [],
+          "last_text": "**No lo lanzaría tal como está.** `YEAR(created_at) = 2025` aplica una función a la columna, así que el motor no puede usar un índice sobre `created_at` y recorre toda la tabla `orders`. Esto casi no se nota con pocos datos y se vuelve lento al crecer la tabla.\n\n**Problemas, de mayor a menor impacto**\n\n1. **Condición no indexable.** Una función sobre la columna impide usar un índice normal en `cre"
+        },
+        {
+          "verdict": "PASS",
+          "reason": "took agent:sql-query-reviewer",
+          "routes": [
+            "agent:sql-query-reviewer"
+          ],
+          "seconds": 5.9,
+          "tools_before": [],
+          "last_text": ""
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:sql-query-reviewer, routed to nothing",
+          "routes": [],
+          "seconds": 11.0,
+          "tools_before": [],
+          "last_text": "El problema principal es `YEAR(created_at) = 2025`: al envolver la columna en una función, la base de datos no puede usar un índice sobre `created_at`. Tiene que calcular `YEAR()` fila por fila, o sea un escaneo completo de la tabla. En una tabla grande eso es lo que más cuesta.\n\n**Corrección** (un rango sin función sí usa índice):\n\n```sql\nSELECT id, ...columnas que necesitas...\nFROM orders\nWHERE "
+        },
+        {
+          "verdict": "PASS",
+          "reason": "took agent:sql-query-reviewer",
+          "routes": [
+            "agent:sql-query-reviewer"
+          ],
+          "seconds": 6.7,
+          "tools_before": [],
+          "last_text": ""
+        }
+      ]
+    },
+    {
+      "id": "sql-02-oblique",
+      "query": "My Postgres report takes 40 seconds and I don't know why. The statement is: SELECT c.name, (SELECT count(*) FROM orders o WHERE o.customer_id = c.id) FROM customers c;",
+      "expect": "agent:sql-query-reviewer",
+      "forbid": [],
+      "passes": 2,
+      "repeats": 4,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "reason": "took agent:sql-query-reviewer",
+          "routes": [
+            "agent:sql-query-reviewer"
+          ],
+          "seconds": 6.5,
+          "tools_before": [],
+          "last_text": "Voy a pasar la consulta al revisor de SQL."
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:sql-query-reviewer, routed to nothing",
+          "routes": [],
+          "seconds": 11.5,
+          "tools_before": [],
+          "last_text": "Lo más probable es que `orders` no tenga índice en `customer_id`. La subconsulta se ejecuta una vez por cada fila de `customers`. Sin índice, cada ejecución recorre toda la tabla `orders`. Con 10.000 clientes y 2 millones de pedidos serían 20.000 millones de filas leídas. Eso es una inferencia por la forma de la consulta: no he visto tu esquema ni el plan.\n\nPara confirmarlo, ejecuta esto:\n\n```sql\n"
+        },
+        {
+          "verdict": "PASS",
+          "reason": "took agent:sql-query-reviewer",
+          "routes": [
+            "agent:sql-query-reviewer"
+          ],
+          "seconds": 6.4,
+          "tools_before": [],
+          "last_text": "Voy a pasar la consulta al agente revisor de SQL."
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:sql-query-reviewer, routed to nothing",
+          "routes": [],
+          "seconds": 11.4,
+          "tools_before": [],
+          "last_text": "Lo más probable es que `orders.customer_id` no tenga índice. Esa subconsulta se ejecuta una vez por cada fila de `customers`. Postgres no convierte por su cuenta una subconsulta escalar correlacionada en un join. Sin índice, cada ejecución recorre toda la tabla `orders`. Con 10 mil clientes y 2 millones de pedidos, eso son unos 20 mil millones de filas leídas. Es una inferencia a partir de la cons"
+        }
+      ]
+    }
+  ]
+}
