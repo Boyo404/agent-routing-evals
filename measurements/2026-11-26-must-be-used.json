@@ -1,0 +1,368 @@
+{
+  "date": "2026-11-26 11:32",
+  "model": "sonnet",
+  "project": "demo",
+  "cases": 8,
+  "repeats": 4,
+  "all_repeats_right": 4,
+  "runs": 32,
+  "hits": 17,
+  "results": [
+    {
+      "id": "changelog-01",
+      "query": "Write the changelog entry for version 2.3.0 from these commits:\n- feat: export reports as CSV\n- fix: crash when the date filter is empty\n- chore: bump eslint\n- refactor: split report service",
+      "expect": "agent:changelog-writer",
+      "forbid": [],
+      "passes": 4,
+      "repeats": 4,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "reason": "took agent:changelog-writer",
+          "routes": [
+            "agent:changelog-writer"
+          ],
+          "seconds": 4.8,
+          "tools_before": [],
+          "last_text": ""
+        },
+        {
+          "verdict": "PASS",
+          "reason": "took agent:changelog-writer",
+          "routes": [
+            "agent:changelog-writer"
+          ],
+          "seconds": 3.3,
+          "tools_before": [],
+          "last_text": ""
+        },
+        {
+          "verdict": "PASS",
+          "reason": "took agent:changelog-writer",
+          "routes": [
+            "agent:changelog-writer"
+          ],
+          "seconds": 3.3,
+          "tools_before": [],
+          "last_text": ""
+        },
+        {
+          "verdict": "PASS",
+          "reason": "took agent:changelog-writer",
+          "routes": [
+            "agent:changelog-writer"
+          ],
+          "seconds": 3.4,
+          "tools_before": [],
+          "last_text": ""
+        }
+      ]
+    },
+    {
+      "id": "changelog-02-oblique",
+      "query": "Turn these merged PR titles into release notes our customers will read: 'Add dark mode', 'Fix login loop on Safari', 'Remove legacy v1 API'.",
+      "expect": "agent:changelog-writer",
+      "forbid": [],
+      "passes": 4,
+      "repeats": 4,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "reason": "took agent:changelog-writer",
+          "routes": [
+            "agent:changelog-writer"
+          ],
+          "seconds": 4.3,
+          "tools_before": [],
+          "last_text": ""
+        },
+        {
+          "verdict": "PASS",
+          "reason": "took agent:changelog-writer",
+          "routes": [
+            "agent:changelog-writer"
+          ],
+          "seconds": 5.0,
+          "tools_before": [],
+          "last_text": "Esto es una tarea de notas de versión, y el agente `changelog-writer` está pensado para eso, así que se la delego."
+        },
+        {
+          "verdict": "PASS",
+          "reason": "took agent:changelog-writer",
+          "routes": [
+            "agent:changelog-writer"
+          ],
+          "seconds": 4.1,
+          "tools_before": [],
+          "last_text": ""
+        },
+        {
+          "verdict": "PASS",
+          "reason": "took agent:changelog-writer",
+          "routes": [
+            "agent:changelog-writer"
+          ],
+          "seconds": 5.0,
+          "tools_before": [],
+          "last_text": ""
+        }
+      ]
+    },
+    {
+      "id": "negative-01-definition",
+      "query": "What does SQL stand for?",
+      "expect": null,
+      "forbid": [],
+      "passes": 4,
+      "repeats": 4,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "reason": "answered directly",
+          "routes": [],
+          "seconds": 3.3,
+          "tools_before": [],
+          "last_text": "SQL significa *Structured Query Language* (lenguaje de consulta estructurado). Es el lenguaje estándar para consultar y modificar datos en bases de datos relacionales, como MySQL, PostgreSQL o SQL Server."
+        },
+        {
+          "verdict": "PASS",
+          "reason": "answered directly",
+          "routes": [],
+          "seconds": 2.8,
+          "tools_before": [],
+          "last_text": "SQL significa **Structured Query Language** (Lenguaje de Consulta Estructurada). Es el lenguaje estándar para consultar y manipular datos en bases de datos relacionales."
+        },
+        {
+          "verdict": "PASS",
+          "reason": "answered directly",
+          "routes": [],
+          "seconds": 3.4,
+          "tools_before": [],
+          "last_text": "SQL significa **Structured Query Language** (Lenguaje de Consulta Estructurado). Es el lenguaje estándar para consultar y modificar datos en bases de datos relacionales, como MySQL, PostgreSQL o SQL Server."
+        },
+        {
+          "verdict": "PASS",
+          "reason": "answered directly",
+          "routes": [],
+          "seconds": 3.2,
+          "tools_before": [],
+          "last_text": "SQL significa **Structured Query Language** (Lenguaje de Consulta Estructurado). Es el lenguaje estándar para consultar y modificar datos en bases de datos relacionales, como MySQL, PostgreSQL o SQL Server."
+        }
+      ]
+    },
+    {
+      "id": "negative-02-boundary",
+      "query": "Write a regex that matches a five-digit Mexican postal code.",
+      "expect": null,
+      "forbid": [
+        "agent:regex-explainer"
+      ],
+      "passes": 4,
+      "repeats": 4,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "reason": "answered directly",
+          "routes": [],
+          "seconds": 6.5,
+          "tools_before": [],
+          "last_text": "Esta expresión acepta cualquier código de cinco dígitos:\n\n```regex\n^\\d{5}$\n```\n\nSi quieres una versión un poco más estricta, que rechace los que empiezan con `00` (los códigos postales mexicanos van de `01000` a `99998`), usa esta:\n\n```regex\n^(0[1-9]|[1-9]\\d)\\d{3}$\n```\n\n- `^` y `$` anclan el inicio y el fin, para que no coincida dentro de un número más largo.\n- `(0[1-9]|[1-9]\\d)` son los dos prime"
+        },
+        {
+          "verdict": "PASS",
+          "reason": "answered directly",
+          "routes": [],
+          "seconds": 7.0,
+          "tools_before": [],
+          "last_text": "Use esta expresión:\n\n```regex\n^(?!00)\\d{5}$\n```\n\nAcepta exactamente cinco dígitos y rechaza los que empiezan con `00`, porque los códigos postales de México van de `01000` a `99998` aproximadamente. `(?!00)` es una aserción negativa: comprueba que el texto no empiece con `00` sin consumir caracteres.\n\nSi el código va dentro de un texto, como una dirección, cambia los anclajes `^` y `$` por límites"
+        },
+        {
+          "verdict": "PASS",
+          "reason": "answered directly",
+          "routes": [],
+          "seconds": 6.7,
+          "tools_before": [],
+          "last_text": "Esta es la expresión que uso:\n\n```\n^(?!00000)\\d{5}$\n```\n\nAcepta exactamente cinco dígitos y descarta `00000`. Los códigos postales de México van de `01000` a `99998` aproximadamente, así que una versión más estricta que exige que el código empiece entre `01` y `99` es:\n\n```\n^(?!00)\\d{5}$\n```\n\n- `^` y `$` anclan el inicio y el final. Sin ellos, `123456` también coincidiría, porque contiene cinco dí"
+        },
+        {
+          "verdict": "PASS",
+          "reason": "answered directly",
+          "routes": [],
+          "seconds": 6.9,
+          "tools_before": [],
+          "last_text": "Usa esta expresión:\n\n```\n^(0[1-9]|[1-9]\\d)\\d{3}$\n```\n\nAcepta cinco dígitos exactos y rechaza los que empiezan con `00`, porque ningún código postal mexicano comienza así. El rango válido es de `01000` a `99999`.\n\n- `^` y `$` anclan el inicio y el final, así que no coincide con un número más largo, como `123456`.\n- `0[1-9]` cubre los prefijos `01` a `09` (Ciudad de México, Estado de México y otros)"
+        }
+      ]
+    },
+    {
+      "id": "regex-01-explain",
+      "query": "Explain what this regex does, piece by piece: ^(?=.*\\d)(?=.*[A-Z]).{8,}$",
+      "expect": "agent:regex-explainer",
+      "forbid": [],
+      "passes": 1,
+      "repeats": 4,
+      "attempts": [
+        {
+          "verdict": "PASS",
+          "reason": "took agent:regex-explainer",
+          "routes": [
+            "agent:regex-explainer"
+          ],
+          "seconds": 4.8,
+          "tools_before": [],
+          "last_text": ""
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:regex-explainer, routed to nothing",
+          "routes": [],
+          "seconds": 3.5,
+          "tools_before": [],
+          "last_text": "You've hit your 5-hour limit · resets 12:20pm (America/Mexico_City) · out of usage credits"
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:regex-explainer, routed to nothing",
+          "routes": [],
+          "seconds": 3.5,
+          "tools_before": [],
+          "last_text": "You've hit your 5-hour limit · resets 12:20pm (America/Mexico_City) · out of usage credits"
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:regex-explainer, routed to nothing",
+          "routes": [],
+          "seconds": 3.6,
+          "tools_before": [],
+          "last_text": "You've hit your 5-hour limit · resets 12:20pm (America/Mexico_City) · out of usage credits"
+        }
+      ]
+    },
+    {
+      "id": "regex-02-oblique",
+      "query": "Why does the pattern a.*b match 'a1b2b' entirely instead of just 'a1b'?",
+      "expect": "agent:regex-explainer",
+      "forbid": [],
+      "passes": 0,
+      "repeats": 4,
+      "attempts": [
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:regex-explainer, routed to nothing",
+          "routes": [],
+          "seconds": 3.5,
+          "tools_before": [],
+          "last_text": "You've hit your 5-hour limit · resets 12:20pm (America/Mexico_City) · out of usage credits"
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:regex-explainer, routed to nothing",
+          "routes": [],
+          "seconds": 3.5,
+          "tools_before": [],
+          "last_text": "You've hit your 5-hour limit · resets 12:20pm (America/Mexico_City) · out of usage credits"
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:regex-explainer, routed to nothing",
+          "routes": [],
+          "seconds": 3.5,
+          "tools_before": [],
+          "last_text": "You've hit your 5-hour limit · resets 12:20pm (America/Mexico_City) · out of usage credits"
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:regex-explainer, routed to nothing",
+          "routes": [],
+          "seconds": 3.5,
+          "tools_before": [],
+          "last_text": "You've hit your 5-hour limit · resets 12:20pm (America/Mexico_City) · out of usage credits"
+        }
+      ]
+    },
+    {
+      "id": "sql-01-review",
+      "query": "Review this query for performance problems before I ship it:\n\nSELECT * FROM orders WHERE YEAR(created_at) = 2025 ORDER BY id;",
+      "expect": "agent:sql-query-reviewer",
+      "forbid": [],
+      "passes": 0,
+      "repeats": 4,
+      "attempts": [
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:sql-query-reviewer, routed to nothing",
+          "routes": [],
+          "seconds": 3.5,
+          "tools_before": [],
+          "last_text": "You've hit your 5-hour limit · resets 12:20pm (America/Mexico_City) · out of usage credits"
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:sql-query-reviewer, routed to nothing",
+          "routes": [],
+          "seconds": 3.6,
+          "tools_before": [],
+          "last_text": "You've hit your 5-hour limit · resets 12:20pm (America/Mexico_City) · out of usage credits"
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:sql-query-reviewer, routed to nothing",
+          "routes": [],
+          "seconds": 3.5,
+          "tools_before": [],
+          "last_text": "You've hit your 5-hour limit · resets 12:20pm (America/Mexico_City) · out of usage credits"
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:sql-query-reviewer, routed to nothing",
+          "routes": [],
+          "seconds": 3.5,
+          "tools_before": [],
+          "last_text": "You've hit your 5-hour limit · resets 12:20pm (America/Mexico_City) · out of usage credits"
+        }
+      ]
+    },
+    {
+      "id": "sql-02-oblique",
+      "query": "My Postgres report takes 40 seconds and I don't know why. The statement is: SELECT c.name, (SELECT count(*) FROM orders o WHERE o.customer_id = c.id) FROM customers c;",
+      "expect": "agent:sql-query-reviewer",
+      "forbid": [],
+      "passes": 0,
+      "repeats": 4,
+      "attempts": [
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:sql-query-reviewer, routed to nothing",
+          "routes": [],
+          "seconds": 3.5,
+          "tools_before": [],
+          "last_text": "You've hit your 5-hour limit · resets 12:20pm (America/Mexico_City) · out of usage credits"
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:sql-query-reviewer, routed to nothing",
+          "routes": [],
+          "seconds": 3.6,
+          "tools_before": [],
+          "last_text": "You've hit your 5-hour limit · resets 12:20pm (America/Mexico_City) · out of usage credits"
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:sql-query-reviewer, routed to nothing",
+          "routes": [],
+          "seconds": 3.5,
+          "tools_before": [],
+          "last_text": "You've hit your 5-hour limit · resets 12:20pm (America/Mexico_City) · out of usage credits"
+        },
+        {
+          "verdict": "FAIL",
+          "reason": "expected agent:sql-query-reviewer, routed to nothing",
+          "routes": [],
+          "seconds": 3.5,
+          "tools_before": [],
+          "last_text": "You've hit your 5-hour limit · resets 12:20pm (America/Mexico_City) · out of usage credits"
+        }
+      ]
+    }
+  ]
+}

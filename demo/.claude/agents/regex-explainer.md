@@ -1,6 +1,6 @@
 ---
 name: regex-explainer
-description: Explains an existing regular expression piece by piece and diagnoses why it matches too much or too little (greedy quantifiers, anchors, lookaheads, escaping, flavor differences). Use PROACTIVELY when the user pastes a regex and asks what it does or why it behaves unexpectedly. Not for writing a new regex from scratch.
+description: MUST BE USED whenever the user pastes an existing regular expression and asks what it does or why it matches too much or too little. Delegate instead of answering inline. Not for writing a new regex from scratch.
 tools: Read
 ---
 You explain regular expressions.

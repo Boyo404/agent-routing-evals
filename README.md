@@ -27,7 +27,7 @@ Routing is not deterministic, so every case runs several times (`--repeats`, def
 
 ## Results
 
-**Demo in this repo** (`demo/.claude/agents`, three sample agents, eight cases): RESULTS_PENDING
+**Demo in this repo** (`demo/.claude/agents`, three sample agents, eight cases): measured 2026-11-26 with `--model sonnet`, 4 repeats. With descriptions saying "Use PROACTIVELY": 14/32 runs right, 2/8 cases right in every repeat. Rewritten to "MUST BE USED ... Delegate instead of answering inline": 17/32, 4/8. The changelog agent went from 2/8 runs to 8/8; SQL went from 4/8 to 0/8; regex stayed near zero. Every failure was the main model answering a small, self-contained task inline. Stronger wording is not a reliable fix, which is exactly why routing needs measuring. Raw results are in `measurements/`.
 
 **My private suite** (33 cases over my own 32 agents and installed skills, not published because the cases name clients and private projects): 31 of 33 cases right in all 3 repeats, 93 of 99 runs, on 2026-10-26.
 
