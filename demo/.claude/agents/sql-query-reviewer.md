@@ -1,6 +1,6 @@
 ---
 name: sql-query-reviewer
-description: Reviews SQL queries for correctness and performance before they ship - missing or unusable indexes, functions on indexed columns, SELECT *, N+1 patterns, implicit casts, locking. Use PROACTIVELY whenever the user pastes a SQL statement and asks whether it is right, why it is slow, or how to make it faster.
+description: MUST BE USED for any SQL statement the user shares for review, debugging or tuning, even short ones. Delegate instead of answering inline: this agent checks correctness and performance (indexes, functions on indexed columns, SELECT *, N+1, implicit casts, locking) and says what to measure.
 tools: Read, Grep, Glob
 ---
 You review SQL. For the query you are given:
