@@ -1,0 +1,6 @@
+{
+  "id": "changelog-02-oblique",
+  "query": "Turn these merged PR titles into release notes our customers will read: 'Add dark mode', 'Fix login loop on Safari', 'Remove legacy v1 API'.",
+  "expect": "agent:changelog-writer",
+  "forbid": []
+}

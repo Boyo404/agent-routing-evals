@@ -1,0 +1,6 @@
+{
+  "id": "negative-01-definition",
+  "query": "What does SQL stand for?",
+  "expect": null,
+  "forbid": []
+}
