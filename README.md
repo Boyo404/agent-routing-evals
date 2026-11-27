@@ -51,6 +51,7 @@ Every run is a real model call. Use `--dry-run` first.
 - It measures the **first** decision only. If a forbidden route comes after the expected one, the case still passes.
 - Results depend on everything installed on the machine that runs it. The demo numbers come from a machine with many user-level agents and skills, so they are not a clean-room number.
 - Eight demo cases are a smoke test, not a benchmark.
+- The runner does not tell an error response from a direct answer: a usage-limit or network error scores FAIL on a case that expects a route and PASS on a case that expects none. Read `last_text` before trusting a score.
 
 ## How this was built
 
