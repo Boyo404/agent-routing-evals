@@ -15,7 +15,7 @@ Each case is a small JSON file:
 ```
 
 - `expect` can be `agent:<name>`, `skill:<name>`, or `null` (Claude should answer directly).
-- `forbid` lists routes that count as a failure even if the expected one also appears.
+- `forbid` lists routes that count as a failure. Because the run stops at the first decision, a forbidden route only counts when it is that first decision (see Limits).
 
 Routing is not deterministic, so every case runs several times (`--repeats`, default 4). A case that is right 2 times out of 4 tells you something different from 0 out of 4.
 
@@ -27,9 +27,9 @@ Routing is not deterministic, so every case runs several times (`--repeats`, def
 
 ## Results
 
-**Demo in this repo** (`demo/.claude/agents`, three sample agents, eight cases): measured 2026-11-26 with `--model sonnet`, 4 repeats. With descriptions saying "Use PROACTIVELY": 14/32 runs right, 2/8 cases right in every repeat. Rewritten to "MUST BE USED ... Delegate instead of answering inline": 17/32, 4/8. The changelog agent went from 2/8 runs to 8/8; SQL went from 4/8 to 0/8; regex stayed near zero. Every failure was the main model answering a small, self-contained task inline. Stronger wording is not a reliable fix, which is exactly why routing needs measuring. Raw results are in `measurements/`.
+**Demo in this repo** (`demo/.claude/agents`, three sample agents, eight cases): measured 2026-11-26 with `--model sonnet`, 4 repeats. With descriptions saying "Use PROACTIVELY": 14/32 runs right, 2/8 cases right in every repeat. All 18 failures were the main model answering a small, self-contained task inline. Rewritten to "MUST BE USED ... Delegate instead of answering inline", the run was cut short by my account's usage limit after 17 of 32 runs. All 17 runs that reached the model were right (changelog 8/8, up from 2/8; negatives 8/8; regex 1/1). The other 15 returned the usage-limit message, so SQL and most of regex were not measured in the second run. The raw file scores that run 17/32; only the saved `last_text` of each run shows why, which is the reason the runner keeps it. Raw results are in `measurements/`.
 
-**My private suite** (33 cases over the 32 agents I had in October 2026 plus my installed skills, not published because the cases name clients and private projects): 31 of 33 cases right in all 3 repeats, 93 of 99 runs, on 2026-10-26.
+**My private suite** (33 cases, run against a setup with 32 agents in October 2026 plus installed skills, not published because the cases name clients and private projects): 31 of 33 cases right in all 3 repeats, 93 of 99 runs, on 2026-10-26.
 
 ## Run it
 
