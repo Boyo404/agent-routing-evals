@@ -63,7 +63,7 @@ Every run is a real model call. Use `--dry-run` first.
 
 ## How this was built
 
-The method comes from the evaluation suite I designed and directed with Claude Code for my own agents. This public version was rewritten in English and generalized with Claude Code at my direction. Every number above comes from a real run.
+The method comes from the evaluation suite I designed and built with Claude Code for my own agents. I rewrote this public version in English and generalized it with Claude Code. My review agents check each change first, then I review it myself before it ships. Every number above comes from a real run.
 
 ## Help
 
