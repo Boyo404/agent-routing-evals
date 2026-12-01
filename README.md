@@ -2,6 +2,8 @@
 
 Measures **which subagent or skill Claude Code picks** for a request, with real runs and no LLM judge.
 
+## Why
+
 Once you have a dozen custom subagents and a hundred installed skills, they compete. A generic third-party skill can quietly steal requests that one of your own agents should handle, and you only notice when the output comes back wrong. This runner turns "does Claude route this to the right place?" into a number you can track after every change to an agent's description.
 
 ## How it works
@@ -31,6 +33,12 @@ Routing is not deterministic, so every case runs several times (`--repeats`, def
 
 **My private suite** (33 cases, run against a setup with 32 agents in October 2026 plus installed skills, not published because the cases name clients and private projects): 31 of 33 cases right in all 3 repeats, 93 of 99 runs, on 2026-10-26.
 
+## Requirements
+
+- Python, standard library only. The GitHub Actions workflow tests Python 3.9 and 3.12 on Linux and Windows.
+- For real runs, Claude Code with `claude` on your PATH. The runner looks for `claude`, `claude.cmd` or `claude.exe`, and every run is a model call on the account Claude Code uses.
+- The unit tests and `--dry-run` do not need Claude Code.
+
 ## Run it
 
 ```
@@ -56,6 +64,10 @@ Every run is a real model call. Use `--dry-run` first.
 ## How this was built
 
 The method comes from the evaluation suite I designed and directed with Claude Code for my own agents. This public version was rewritten in English and generalized with Claude Code at my direction. Every number above comes from a real run.
+
+## Help
+
+Questions and bug reports: open an issue at https://github.com/Boyo404/agent-routing-evals/issues.
 
 ## License
 
